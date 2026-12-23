@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0f1115;
+      color: #e6e8ec;
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    header h1 { font-size: 2.2rem; margin-bottom: 8px; }
+    header p { color: #9aa0a6; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .tab-btn {
+      background: #1c2028;
+      color: #c9cdd4;
+      border: 1px solid #2c313c;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { background: #262b36; }
+    .tab-btn.active {
+      background: #3b82f6;
+      color: #fff;
+      border-color: #3b82f6;
+    }
+
+    /* Project Panels */
+    .project-panel {
+      display: none;
+      background: #181b22;
+      border: 1px solid #2c313c;
+      border-radius: 10px;
+      padding: 25px;
+    }
+    .project-panel.active { display: block; }
+    .project-panel h2 { margin-bottom: 10px; }
+    .project-panel p { color: #b0b6c1; margin-bottom: 20px; }
+
+    /* Responsive Video Wrapper */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+    }
+    .video-wrapper iframe,
+    .video-wrapper video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Your Name</h1>
+      <p>Portfolio & Selected Projects</p>
+    </header>
+
+    <!-- Tab Buttons -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openProject(event, 'project1')">Project 1</button>
+      <button class="tab-btn" onclick="openProject(event, 'project2')">Project 2</button>
+      <button class="tab-btn" onclick="openProject(event, 'project3')">Project 3</button>
+    </div>
+
+    <!-- Project 1 (YouTube / Vimeo Embed) -->
+    <div id="project1" class="project-panel active">
+      <h2>Project 1 Title</h2>
+      <p>Brief description of the project, your role, and the tools you used.</p>
+      <div class="video-wrapper">
+        <!-- Replace the URL with your YouTube or Vimeo embed link -->
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- Project 2 (Vimeo Example) -->
+    <div id="project2" class="project-panel">
+      <h2>Project 2 Title</h2>
+      <p>Another project description goes here.</p>
+      <div class="video-wrapper">
+        <!-- Replace with your Vimeo embed URL: https://player.vimeo.com/video/VIDEO_ID -->
+        <iframe src="https://player.vimeo.com/video/76979871" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- Project 3 (Self-Hosted MP4 Example) -->
+    <div id="project3" class="project-panel">
+      <h2>Project 3 Title</h2>
+      <p>Description for a project with a directly uploaded MP4 video.</p>
+      <div class="video-wrapper">
+        <video controls>
+          <source src="videos/project3.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openProject(evt, projectId) {
+      // Hide all panels
+      const panels = document.querySelectorAll('.project-panel');
+      panels.forEach(panel => panel.classList.remove('active'));
+
+      // Remove active class from all buttons
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      // Show selected panel and highlight button
+      document.getElementById(projectId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+  </script>
+</body>
+</html>
