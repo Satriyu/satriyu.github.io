@@ -3,145 +3,472 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Portfolio</title>
+  <title>Project Portfolio | Engineering Case Studies</title>
   <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #eef2f7;
+      --ink: #131b26;
+      --muted: #526071;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --border: #d7dee8;
+      --radius: 10px;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #0f1115;
-      color: #e6e8ec;
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.6;
-      padding: 40px 20px;
+      padding: 32px 18px 64px;
     }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    header h1 { font-size: 2.2rem; margin-bottom: 8px; }
-    header p { color: #9aa0a6; }
 
-    /* Tabs */
-    .tabs {
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    /* Top Bar & Project Tabs */
+    .topbar {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 30px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    .tab-btn {
-      background: #1c2028;
-      color: #c9cdd4;
-      border: 1px solid #2c313c;
-      padding: 10px 20px;
-      border-radius: 6px;
+
+    .tabs, .lang-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn, .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
       cursor: pointer;
-      font-size: 0.95rem;
-      transition: all 0.2s ease;
     }
-    .tab-btn:hover { background: #262b36; }
-    .tab-btn.active {
-      background: #3b82f6;
+
+    .tab-btn.active, .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
-      border-color: #3b82f6;
     }
 
-    /* Project Panels */
-    .project-panel {
-      display: none;
-      background: #181b22;
-      border: 1px solid #2c313c;
-      border-radius: 10px;
-      padding: 25px;
-    }
-    .project-panel.active { display: block; }
-    .project-panel h2 { margin-bottom: 10px; }
-    .project-panel p { color: #b0b6c1; margin-bottom: 20px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
 
-    /* Responsive Video Wrapper */
+    /* Case Study Sheet */
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(19, 27, 38, 0.06);
+    }
+
+    .sheet-header {
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h1 { font-size: 1.85rem; line-height: 1.2; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+
+    .badge-box {
+      text-align: right;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .badge-box strong { color: var(--ink); display: block; }
+
+    /* Quick Facts Strip */
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fact {
+      background: var(--surface-alt);
+      padding: 14px 20px;
+    }
+
+    .fact span {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .fact strong { font-size: 0.98rem; color: var(--ink); }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      padding: 24px 32px 8px;
+    }
+
+    .kpi {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 18px;
+      background: #fbfcfe;
+    }
+
+    .kpi .value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .kpi .label { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+
+    /* Sections */
+    .section {
+      padding: 24px 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section h2 {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .meta-list { list-style: none; display: grid; gap: 8px; }
+    .meta-list li {
+      padding-left: 14px;
+      border-left: 2px solid var(--accent-soft);
+      color: var(--ink);
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+    tr.highlight { background: #eff6ff; font-weight: 600; }
+
+    /* Figures & Video */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    figure {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fafbfd;
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
     .video-wrapper {
       position: relative;
-      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
       border-radius: 8px;
-      background: #000;
+      background: #0b0f17;
+      margin-top: 12px;
     }
+
     .video-wrapper iframe,
     .video-wrapper video {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
+    }
+
+    .finding-callout {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>Your Name</h1>
-      <p>Portfolio & Selected Projects</p>
-    </header>
-
-    <!-- Tab Buttons -->
-    <div class="tabs">
-      <button class="tab-btn active" onclick="openProject(event, 'project1')">Project 1</button>
-      <button class="tab-btn" onclick="openProject(event, 'project2')">Project 2</button>
-      <button class="tab-btn" onclick="openProject(event, 'project3')">Project 3</button>
-    </div>
-
-    <!-- Project 1 (YouTube / Vimeo Embed) -->
-    <div id="project1" class="project-panel active">
-      <h2>Project 1 Title</h2>
-      <p>Brief description of the project, your role, and the tools you used.</p>
-      <div class="video-wrapper">
-        <!-- Replace the URL with your YouTube or Vimeo embed link -->
-        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+    <div class="topbar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" onclick="switchTab(event, 'gripper')">Flexible Gripper</button>
+        <button class="tab-btn" onclick="switchTab(event, 'project-2')">Project 2 (Template)</button>
+      </div>
+      <div class="lang-toggle" aria-label="Language">
+        <button id="btn-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button id="btn-de" class="lang-btn" onclick="setLang('de')">DE</button>
       </div>
     </div>
 
-    <!-- Project 2 (Vimeo Example) -->
-    <div id="project2" class="project-panel">
-      <h2>Project 2 Title</h2>
-      <p>Another project description goes here.</p>
-      <div class="video-wrapper">
-        <!-- Replace with your Vimeo embed URL: https://player.vimeo.com/video/VIDEO_ID -->
-        <iframe src="https://player.vimeo.com/video/76979871" allowfullscreen></iframe>
-      </div>
-    </div>
+    <!-- PROJECT 1: FLEXIBLE GRIPPER -->
+    <section id="gripper" class="panel active sheet">
+      <header class="sheet-header">
+        <div>
+          <div class="eyebrow" data-i18n="eyebrow">Project Portfolio</div>
+          <h1 data-i18n="title">Optimization of GA of Flexible Gripper</h1>
+          <p class="subtitle" data-i18n="subtitle">Adjusting design variables to find the optimal gripper shape</p>
+        </div>
+        <div class="badge-box">
+          <span data-i18n="domainLabel">Domain:</span>
+          <strong>Static structural</strong>
+        </div>
+      </header>
 
-    <!-- Project 3 (Self-Hosted MP4 Example) -->
-    <div id="project3" class="project-panel">
-      <h2>Project 3 Title</h2>
-      <p>Description for a project with a directly uploaded MP4 video.</p>
-      <div class="video-wrapper">
-        <video controls>
-          <source src="videos/project3.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
+      <div class="quick-facts">
+        <div class="fact"><span data-i18n="qfAppLabel">Application</span><strong data-i18n="qfAppVal">Medical devices</strong></div>
+        <div class="fact"><span data-i18n="qfPhysLabel">Physics</span><strong data-i18n="qfPhysVal">Line model</strong></div>
+        <div class="fact"><span data-i18n="qfSolverLabel">Solver</span><strong>Ansys Mechanical</strong></div>
       </div>
-    </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="value">+2.68%</div>
+          <div class="label" data-i18n="kpi1">Increase in Geometrical Advantage</div>
+        </div>
+        <div class="kpi">
+          <div class="value">+12.34%</div>
+          <div class="label" data-i18n="kpi2">Increase in Horizontal deformation</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 data-i18n="s1Title">1. Problem Statement &amp; Objectives</h2>
+        <p data-i18n="s1Body">
+          Geometrical advantage (GA) is defined as the ratio of horizontal output displacement to input actuation. The gripper is made of POM (polyoxymethylene) with Young's modulus of 2 GPa and Poisson's ratio of 0.35. Target: find the optimal position of 3 points on the gripper for maximum GA. Constraint: maximum stress should not exceed 15 MPa for reliability.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 data-i18n="s2Title">2. Numerical Methodology &amp; Setup</h2>
+        <p data-i18n="s2Intro">
+          The gripper is modeled as a 2D line model using symmetry (half-model) with 7 key points; adjusting 3 points within limits targets a higher GA.
+        </p>
+        <ul class="meta-list" style="margin-top: 12px;">
+          <li data-i18n="mLine"><strong>Line Model:</strong> 2D line model for faster computation.</li>
+          <li data-i18n="mVars"><strong>Design Variables:</strong> Minimal design points; only Y-coordinates considered.</li>
+          <li data-i18n="mBC"><strong>Boundary Conditions:</strong> Displacement boundary condition at one end; fixed support at the other.</li>
+          <li data-i18n="mOut"><strong>Output Parameters:</strong> Directional deformation and combined stresses in Ansys Mechanical.</li>
+          <li data-i18n="mGA"><strong>Assess GA:</strong> Input displacement vs. horizontal displacement curve.</li>
+          <li data-i18n="mOpt"><strong>Optimization Method:</strong> NLPQL for single-objective continuous parameters.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2 data-i18n="s3Title">3. Visual Results &amp; Optimization Chart</h2>
+        <figure>
+          <img src="assets/candidate-points.png" alt="Candidate points optimization table" />
+          <figcaption data-i18n="fig1">Figure 1: Finding the optimal point from various candidate points.</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>P1 - Y2 (mm)</th>
+                <th>P2 - Y3 (mm)</th>
+                <th>P3 - Y6 (mm)</th>
+                <th>X-Dir Deformation Max (mm)</th>
+                <th>Variation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Starting Point</td><td>40</td><td>120</td><td>60</td><td>48.146</td><td>0.00%</td></tr>
+              <tr class="highlight"><td>Candidate Point 1 (DP 4)</td><td>30</td><td>100</td><td>55</td><td>54.089</td><td>12.34%</td></tr>
+              <tr><td>Candidate Point 2</td><td>32.626</td><td>100</td><td>56.661</td><td>53.323</td><td>10.75%</td></tr>
+              <tr><td>Candidate Point 3</td><td>37.638</td><td>106.67</td><td>58.685</td><td>50.791</td><td>5.49%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <figure>
+            <img src="assets/deformation-initial.png" alt="Initial design deformation" />
+            <figcaption data-i18n="fig2a">Figure 2a: Initial design deformation.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/deformation-final.png" alt="Final design deformation" />
+            <figcaption data-i18n="fig2b">Figure 2b: Final design deformation.</figcaption>
+          </figure>
+        </div>
+
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Simulation Walkthrough" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 data-i18n="s4Title">4. Key Findings &amp; Engineering Impact</h2>
+        <div class="finding-callout" data-i18n="s4Body">
+          Geometric advantage increased from 1.04 to 1.067.
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 2: DUPLICATE THIS SHEET FOR ADDITIONAL TABS -->
+    <section id="project-2" class="panel sheet">
+      <header class="sheet-header">
+        <div>
+          <div class="eyebrow">Project Portfolio</div>
+          <h1>Second Engineering Project</h1>
+          <p class="subtitle">Duplicate the Flexible Gripper sheet structure for each additional tab.</p>
+        </div>
+        <div class="badge-box">
+          <span>Domain:</span>
+          <strong>CFD / Thermal</strong>
+        </div>
+      </header>
+      <div class="section">
+        <div class="video-wrapper">
+          <iframe src="https://player.vimeo.com/video/76979871" title="Project 2 Video" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
-    function openProject(evt, projectId) {
-      // Hide all panels
-      const panels = document.querySelectorAll('.project-panel');
-      panels.forEach(panel => panel.classList.remove('active'));
+    const translations = {
+      en: {
+        eyebrow: "Project Portfolio",
+        title: "Optimization of GA of Flexible Gripper",
+        subtitle: "Adjusting design variables to find the optimal gripper shape",
+        domainLabel: "Domain:",
+        qfAppLabel: "Application", qfAppVal: "Medical devices",
+        qfPhysLabel: "Physics", qfPhysVal: "Line model",
+        qfSolverLabel: "Solver",
+        kpi1: "Increase in Geometrical Advantage",
+        kpi2: "Increase in Horizontal deformation",
+        s1Title: "1. Problem Statement & Objectives",
+        s1Body: "Geometrical advantage (GA) is defined as the ratio of horizontal output displacement to input actuation. The gripper is made of POM (polyoxymethylene) with Young's modulus of 2 GPa and Poisson's ratio of 0.35. Target: find the optimal position of 3 points on the gripper for maximum GA. Constraint: maximum stress should not exceed 15 MPa for reliability.",
+        s2Title: "2. Numerical Methodology & Setup",
+        s2Intro: "The gripper is modeled as a 2D line model using symmetry (half-model) with 7 key points; adjusting 3 points within limits targets a higher GA.",
+        mLine: "<strong>Line Model:</strong> 2D line model for faster computation.",
+        mVars: "<strong>Design Variables:</strong> Minimal design points; only Y-coordinates considered.",
+        mBC: "<strong>Boundary Conditions:</strong> Displacement boundary condition at one end; fixed support at the other.",
+        mOut: "<strong>Output Parameters:</strong> Directional deformation and combined stresses in Ansys Mechanical.",
+        mGA: "<strong>Assess GA:</strong> Input displacement vs. horizontal displacement curve.",
+        mOpt: "<strong>Optimization Method:</strong> NLPQL for single-objective continuous parameters.",
+        s3Title: "3. Visual Results & Optimization Chart",
+        fig1: "Figure 1: Finding the optimal point from various candidate points.",
+        fig2a: "Figure 2a: Initial design deformation.",
+        fig2b: "Figure 2b: Final design deformation.",
+        s4Title: "4. Key Findings & Engineering Impact",
+        s4Body: "Geometric advantage increased from 1.04 to 1.067."
+      },
+      de: {
+        eyebrow: "Projekt Portfolio",
+        title: "Optimierung des Greifmechanismus eines flexiblen Greifers",
+        subtitle: "Anpassung von Designvariablen zur Ermittlung der optimalen Greiferform",
+        domainLabel: "Bereich:",
+        qfAppLabel: "Anwendung", qfAppVal: "Medizinprodukte",
+        qfPhysLabel: "Physik", qfPhysVal: "Linienmodell",
+        qfSolverLabel: "Solver",
+        kpi1: "Zunahme des geometrischen Vorteils",
+        kpi2: "Zunahme der horizontalen Verformung",
+        s1Title: "1. Problemstellung & Ziele",
+        s1Body: "Der geometrische Vorteil (GA) ist das Verhältnis von horizontaler Ausgangsverschiebung zu Eingangsbetätigung. Werkstoff: POM mit 2 GPa E-Modul und 0,35 Querkontraktionszahl. Ziel: optimale Position von 3 Punkten für maximalen GA; Nebenbedingung: max. Spannung ≤ 15 MPa.",
+        s2Title: "2. Numerische Methodik & Aufbau",
+        s2Intro: "2D-Linienmodell als Symmetrie-Halbmodell mit 7 Stützpunkten; Anpassung von 3 Punkten innerhalb von Grenzen.",
+        mLine: "<strong>Linienmodell:</strong> 2D-Linienmodell für schnellere Berechnung.",
+        mVars: "<strong>Entwurfsvariablen:</strong> Minimale Anzahl an Punkten; nur Y-Koordinaten.",
+        mBC: "<strong>Randbedingungen:</strong> Verschiebungsrandbedingung an einem Ende, Einspannung am anderen.",
+        mOut: "<strong>Ausgabeparameter:</strong> Richtungsabhängige Verformung und Spannungen in Ansys Mechanical.",
+        mGA: "<strong>GA-Bewertung:</strong> Eingangs- gegen Horizontalverschiebung.",
+        mOpt: "<strong>Optimierungsmethode:</strong> NLPQL für kontinuierliche Eingabeparameter.",
+        s3Title: "3. Visuelle Ergebnisse & Optimierungsdiagramm",
+        fig1: "Abbildung 1: Ermittlung des optimalen Punkts aus Kandidatenpunkten.",
+        fig2a: "Abbildung 2a: Verformung des Ausgangsentwurfs.",
+        fig2b: "Abbildung 2b: Verformung des Endentwurfs.",
+        s4Title: "4. Zentrale Erkenntnisse & Wirkung",
+        s4Body: "Der geometrische Vorteil stieg von 1,04 auf 1,067."
+      }
+    };
 
-      // Remove active class from all buttons
-      const buttons = document.querySelectorAll('.tab-btn');
-      buttons.forEach(btn => btn.classList.remove('active'));
+    function switchTab(evt, id) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
 
-      // Show selected panel and highlight button
-      document.getElementById(projectId).classList.add('active');
-      evt.currentTarget.classList.add('active');
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-de").classList.toggle("active", lang === "de");
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
     }
   </script>
 </body>
 </html>
+```[cite: 1]
+
+### Why This Matches Your Document
+* **Report-grade hierarchy:** Uses the exact header/domain block, quick-facts bar (`Medical devices`, `Line model`, `Ansys Mechanical`), KPI callouts (`+2.68%`, `+12.34%`), and numbered sections `1–4`[cite: 1].
+* **Data fidelity:** Preserves the candidate-point table values (including `Candidate Point 1 / DP 4` at `54.089 mm` / `12.34%`) and the `1.04 → 1.067` GA finding[cite: 1].
+* **Bilingual toggle:** Lets visitors switch between the English and German versions from your `.docx` without duplicating tabs[cite: 1].
+
+Would you like to add a second real project tab from another document, or keep a clean print-to-PDF stylesheet for recruiters?
