@@ -328,7 +328,7 @@
           Flexible Gripper
         </button>
         <button class="sub-btn" data-cat="fem" data-target="fem-2" onclick="switchProject('fem', 'fem-2')">
-          FEM Project 2 (Template)
+          Snap Lock
         </button>
       </div>
     </nav>
@@ -452,23 +452,77 @@
 
     <!-- FEM 2: TEMPLATE -->
     <section id="fem-2" class="panel sheet">
-      <header class="sheet-header">
-        <div>
-          <div class="eyebrow">FEM Projects &bull; Case Study</div>
-          <h1>FEM Project 2 Title</h1>
-          <p class="subtitle">Modal, thermal, or nonlinear structural simulation summary.</p>
-        </div>
-        <div class="badge-box">
-          <span>Domain:</span>
-          <strong>Thermal / Modal</strong>
-        </div>
-      </header>
-      <div class="section">
-        <div class="video-wrapper">
-          <iframe src="https://player.vimeo.com/video/76979871" title="FEM Project 2 Video" allowfullscreen></iframe>
-        </div>
-      </div>
-    </section>
+  <header class="sheet-header">
+    <div>
+      <div class="eyebrow">FEM Projects &bull; Project Portfolio</div>
+      <h1>Force Transfer in Snap Lock Joints</h1>
+      <p class="subtitle">Contact stiffness study in nonlinear simulations</p>
+    </div>
+    <div class="badge-box">
+      <span>Domain:</span>
+      <strong>Nonlinear material</strong>
+    </div>
+  </header>
+
+  <div class="quick-facts">
+    <div class="fact"><span>Application</span><strong>Medical devices</strong></div>
+    <div class="fact"><span>Solver</span><strong>Ansys Static Structural</strong></div>
+    <div class="fact"><span>Mesh Size</span><strong>14.2 M Poly-Hexcore</strong></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="value">107.4%</div>
+      <div class="label">Force advantage (ratio 1.074)</div>
+    </div>
+    <div class="kpi">
+      <div class="value">355.87 N / 382.41 N</div>
+      <div class="label">Insert vs. push-out reaction force</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>1. Problem Statement &amp; Objectives</h2>
+    <p>
+      The snap lock relies on a lower insertion force than push-out force. Target: build a tabular graph showing how friction affects reaction forces. Constraint: coefficient of friction 0.15 for plastic.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>2. Numerical Methodology &amp; Setup</h2>
+    <ul class="meta-list">
+      <li><strong>Parts:</strong> Insert and prongs, fastened when pushed into position.</li>
+      <li><strong>Symmetric Model:</strong> Halved insert and prong to reduce complexity.</li>
+      <li><strong>Boundary Conditions:</strong> Frictionless support on the symmetry plane.</li>
+      <li><strong>Displacement Steps:</strong> Step 1 moves the insert downward; Step 2 returns it upward to the original position.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>3. Visual Results</h2>
+    <div class="grid-2">
+      <figure>
+        <img src="assets/snap-lock-mesh.png" alt="Snap lock mesh and contact force vector" />
+        <figcaption>Mesh &amp; contact force vector (0–60 mm scale).</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/snap-lock-force-curve.png" alt="Reaction force versus time curve" />
+        <figcaption>Figure 1: Reaction force vs. time curve is unsymmetric (peak 382.41 N, min -355.87 N).</figcaption>
+      </figure>
+    </div>
+
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Snap Lock Simulation Walkthrough" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>4. Key Findings &amp; Engineering Impact</h2>
+    <div class="finding-callout">
+      Insert force is 355.87 N and push-out force is 382.41 N (force ratio 1.074).
+    </div>
+  </div>
+</section>
 
     <!-- PLC 1: TEMPLATE -->
     <section id="plc-1" class="panel sheet plc-theme">
